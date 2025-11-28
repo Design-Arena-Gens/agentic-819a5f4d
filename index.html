@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلام - خوش آمدید</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 4em;
+            color: #667eea;
+            margin-bottom: 20px;
+            animation: wave 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-10deg);
+            }
+            75% {
+                transform: rotate(10deg);
+            }
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2em;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .time {
+            font-size: 2em;
+            color: #764ba2;
+            font-weight: bold;
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+        }
+
+        .greeting-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .greeting-btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .greeting-btn:nth-child(1) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .greeting-btn:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .greeting-btn:nth-child(3) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .greeting-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .message-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f7fa;
+            border-radius: 10px;
+            min-height: 60px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message-box.show {
+            display: block;
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👋</h1>
+        <h2>سلام و درود!</h2>
+        <p>به صفحه خوش‌آمدگویی ما خوش آمدید. امیدواریم روز خوبی داشته باشید!</p>
+
+        <div class="emoji">😊</div>
+
+        <div class="time" id="currentTime"></div>
+
+        <div class="greeting-buttons">
+            <button class="greeting-btn" onclick="showGreeting('persian')">سلام فارسی</button>
+            <button class="greeting-btn" onclick="showGreeting('english')">Hello English</button>
+            <button class="greeting-btn" onclick="showGreeting('arabic')">مرحبا عربی</button>
+        </div>
+
+        <div class="message-box" id="messageBox"></div>
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const options = {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            };
+            const timeString = now.toLocaleTimeString('fa-IR', options);
+            const dateString = now.toLocaleDateString('fa-IR');
+            document.getElementById('currentTime').textContent = `${dateString} - ${timeString}`;
+        }
+
+        function showGreeting(language) {
+            const messageBox = document.getElementById('messageBox');
+            const messages = {
+                persian: {
+                    text: 'سلام! چه خوشحالیم که اینجا هستید. امیدواریم روز پر از انرژی و موفقیتی داشته باشید! 🌟',
+                    emoji: '🎉'
+                },
+                english: {
+                    text: 'Hello! We\'re so glad you\'re here. Wishing you a day full of energy and success! 🌟',
+                    emoji: '🎊'
+                },
+                arabic: {
+                    text: 'مرحبا! نحن سعداء جداً بوجودك هنا. نتمنى لك يوماً مليئاً بالطاقة والنجاح! 🌟',
+                    emoji: '✨'
+                }
+            };
+
+            const message = messages[language];
+            messageBox.innerHTML = `<div class="emoji">${message.emoji}</div><p>${message.text}</p>`;
+            messageBox.classList.add('show');
+
+            setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, 5000);
+        }
+
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // Show a welcome message after 1 second
+        setTimeout(() => {
+            showGreeting('persian');
+        }, 1000);
+    </script>
+</body>
+</html>
